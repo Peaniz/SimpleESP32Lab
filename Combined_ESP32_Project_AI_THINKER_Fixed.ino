@@ -2,23 +2,17 @@
 #include <WiFi.h>
 #include <ESP32Servo.h>  // Thêm thư viện điều khiển Servo
 
-// ===================
-// Chọn model camera
-// ===================
 #define CAMERA_MODEL_AI_THINKER
 #include "camera_pins.h"
 
-// ===================
 // Thông tin WiFi
-// ====================
 const char *ssid = "*******";
 const char *password = "*******";
-// ===================
+
 // Servo & HC-SR04
-// ===================
-#define SERVO_PIN 2  // GPIO14 - PWM servo (safe pin)
-#define TRIG_PIN  13   // GPIO32 - Trigger HC-SR04
-#define ECHO_PIN  15   // GPIO33 - Echo HC-SR04 (phải chia áp 5V -> 3.3V)
+#define SERVO_PIN 2  
+#define TRIG_PIN  13   
+#define ECHO_PIN  15   
 
 Servo myServo;
 long duration;
@@ -32,7 +26,7 @@ void setup() {
   Serial.setDebugOutput(true);
   Serial.println();
 
-  // ===== Cấu hình camera =====
+  // Cấu hình camera 
   camera_config_t config;
   config.ledc_channel = LEDC_CHANNEL_0;
   config.ledc_timer = LEDC_TIMER_0;
@@ -77,15 +71,15 @@ void setup() {
     return;
   }
 
-  // ===== Khởi tạo servo =====
+  // Khởi tạo servo 
   myServo.attach(SERVO_PIN);
   myServo.write(0); // Đóng ban đầu
 
-  // ===== Khởi tạo cảm biến =====
+  // Khởi tạo cảm biến 
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
 
-  // ===== Kết nối WiFi =====
+  // Kết nối WiFi
   WiFi.begin(ssid, password);
   WiFi.setSleep(false);
   Serial.print("Đang kết nối WiFi");
@@ -96,7 +90,7 @@ void setup() {
   Serial.println("\nWiFi đã kết nối");
   Serial.println(WiFi.localIP());
 
-  // ===== Khởi động server camera =====
+  // Khởi động server camera 
   startCameraServer();
   Serial.println("Camera sẵn sàng!");
 }
