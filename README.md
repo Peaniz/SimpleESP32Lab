@@ -2,15 +2,13 @@
 
 Hệ thống phát hiện xe tự động sử dụng ESP32-CAM, cảm biến siêu âm HC-SR04 và servo motor để điều khiển barrier.
 
-## 🎯 Tính năng
+## Tính năng
 
 - **Camera livestream**: Xem video trực tiếp từ ESP32-CAM
 - **Phát hiện xe**: Sử dụng cảm biến siêu âm để phát hiện xe khi khoảng cách < 20cm
 - **Điều khiển barrier**: Servo motor tự động mở/đóng barrier
-- **Giao diện web**: Interface đẹp mắt hiển thị trạng thái real-time
-- **WebSocket**: Cập nhật dữ liệu theo thời gian thực
 
-## 📋 Yêu cầu phần cứng
+## Yêu cầu phần cứng
 
 ### Board và linh kiện
 - **ESP32-CAM** (ESP_EYE model với PSRAM)
@@ -28,3 +26,7 @@ Pin 15    -> HC-SR04 Echo
 GND       -> GND chung
 5V        -> VCC (HC-SR04, Servo)
 ```
+
+### Sơ đồ lắp mạch:
+![Circuit Diagram](circuit.png)
+
