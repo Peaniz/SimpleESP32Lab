@@ -17,6 +17,10 @@ Hệ thống phát hiện xe tự động sử dụng ESP32-CAM, cảm biến si
 - **Breadboard** và dây jumper
 - **Nguồn cấp** 5V cho ESP32
 
+### Thư viện cần cài:
+- **esp32**
+- **ESP32Servo**
+
 ### Kết nối chân
 ```
 ESP32-CAM -> Linh kiện
