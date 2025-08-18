@@ -10,10 +10,9 @@
 
 // ===================
 // Thông tin WiFi
-// ===================
-const char *ssid = "Thu Nam";
-const char *password = "thunam12345";
-
+// ====================
+const char *ssid = "*******";
+const char *password = "*******";
 // ===================
 // Servo & HC-SR04
 // ===================
