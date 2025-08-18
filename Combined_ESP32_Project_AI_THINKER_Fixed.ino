@@ -112,13 +112,12 @@ void loop() {
 
   duration = pulseIn(ECHO_PIN, HIGH, 30000); // timeout 30ms
   distance = duration * 0.034 / 2;
-
-  Serial.print("Khoảng cách: ");
-  Serial.print(distance);
-  Serial.println(" cm");
-
   // Điều khiển servo dựa vào khoảng cách
   if (distance > 0 && distance < 20) {
+    Serial.print("Phát hiện xe!!! Khoảng cách: ");
+    Serial.print(distance);
+    Serial.println(" cm");
+    Serial.println("Mở cửa");
     myServo.write(90); // Mở
     delay(3000);
     myServo.write(0);  // Đóng
